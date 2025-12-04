@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Fixed Deposit Calculator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Principal: <input name="principal" required></label></p>
+    <p><label>Annual Rate (%): <input name="annual_rate" required></label></p>
+    <p><label>Years: <input name="years" required></label></p>
+    <p><label>Compounds per year: <input name="comp" value="1"></label></p>
+    <button type="submit">Calculate</button>
+  </form>
+  {% if result %}
+    <p>Maturity Value: {{ result.fv }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>EMI Calculator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Principal: <input name="principal" required></label></p>
+    <p><label>Annual Rate (percent): <input name="annual_rate" required></label></p>
+    <p><label>Years: <input name="years" required></label></p>
+    <button type="submit">Calculate</button>
+  </form>
+
+  {% if result %}
+    <h3>Result</h3>
+    <p>EMI: {{ result.emi }}</p>
+    <p>Total Payment: {{ result.total_payment }}</p>
+    <p>Total Interest: {{ result.total_interest }}</p>
+    <h4>First 12 months of amortization</h4>
+    <table border="1" cellpadding="4">
+      <tr><th>Month</th><th>EMI</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>
+      {% for row in result.schedule %}
+        <tr>
+          <td>{{ row.month }}</td>
+          <td>{{ row.emi }}</td>
+          <td>{{ row.interest }}</td>
+          <td>{{ row.principal }}</td>
+          <td>{{ row.balance }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+{% endblock %}

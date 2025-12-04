@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Taxable Income Calculator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Gross Income: <input name="gross" required></label></p>
+    <p><label>Deductions: <input name="deductions" value="0"></label></p>
+    <button type="submit">Calculate</button>
+  </form>
+  {% if result %}
+    <p>Taxable Income: {{ result.taxable }}</p>
+    <p>Estimated Tax: {{ result.tax }}</p>
+  {% endif %}
+{% endblock %}

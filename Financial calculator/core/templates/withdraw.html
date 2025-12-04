@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Withdraw</h2>
+  <p>Current balance: {{ account.balance }}</p>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Withdraw</button>
+  </form>
+{% endblock %}

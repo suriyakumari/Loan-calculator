@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Home Loan Eligibility Estimator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Monthly Income: <input name="monthly_income" required></label></p>
+    <p><label>Monthly Obligations: <input name="monthly_obligations" value="0"></label></p>
+    <p><label>Rate (%): <input name="rate" value="7"></label></p>
+    <p><label>Years: <input name="years" value="20"></label></p>
+    <button type="submit">Estimate</button>
+  </form>
+  {% if result %}
+    <p>Eligible EMI (approx): {{ result.eligible_emi }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Simple Budget Planner</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Monthly Income: <input name="income" required></label></p>
+    <p><label>Housing: <input name="housing" value="0"></label></p>
+    <p><label>Food: <input name="food" value="0"></label></p>
+    <p><label>Transport: <input name="transport" value="0"></label></p>
+    <p><label>Others: <input name="others" value="0"></label></p>
+    <button type="submit">Plan</button>
+  </form>
+  {% if result %}
+    <p>Total Expense: {{ result.total_expense }}</p>
+    <p>Estimated Savings: {{ result.savings }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <div class="card">
+    <strong>Welcome, {{ request.user.username }}</strong>
+    <p>Balance: {{ account.balance }}</p>
+    <p>
+      <a href="{% url 'deposit' %}">Deposit</a> |
+      <a href="{% url 'withdraw' %}">Withdraw</a> |
+      <a href="{% url 'calculators' %}">Personal Finance Tools</a>
+    </p>
+  </div>
+
+  <h3>Recent Transactions</h3>
+  {% if transactions %}
+    <ul>
+      {% for t in transactions %}
+        <li>{{ t.timestamp }} - {{ t.type }} - {{ t.amount }} - {{ t.note }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No transactions yet.</p>
+  {% endif %}
+{% endblock %}

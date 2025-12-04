@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Net Worth Calculator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Total Assets: <input name="assets" required></label></p>
+    <p><label>Total Liabilities: <input name="liabilities" value="0"></label></p>
+    <button type="submit">Calculate</button>
+  </form>
+  {% if result %}
+    <p>Net Worth: {{ result.net }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Personal Finance Tools</h2>
+  <ul>
+    <li><a href="{% url 'emi' %}">EMI Calculator</a></li>
+    <li><a href="{% url 'sip' %}">Savings Calculator</a></li>
+    <li><a href="{% url 'retirement' %}">Retirement Calculator</a></li>
+    <li><a href="{% url 'fd' %}">Fixed Deposit Calculator</a></li>
+    <li><a href="{% url 'rd' %}">Recurring Deposit Calculator</a></li>
+    <li><a href="{% url 'home_eligibility' %}">Home Eligibility</a></li>
+    <li><a href="{% url 'networth' %}">Networth</a></li>  
+    <li><a href="{% url 'cc_interest' %}">CC Interest</a></li>  
+    <li><a href="{% url 'taxable_income' %}">taxable_income</a></li>
+    
+
+    <!-- Other calculators can be added similarly -->
+  </ul>
+{% endblock %}

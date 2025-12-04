@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Retirement Estimator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Current Savings: <input name="current_savings" required></label></p>
+    <p><label>Monthly Contribution: <input name="monthly_contrib" required></label></p>
+    <p><label>Annual Rate (%): <input name="annual_rate" value="5"></label></p>
+    <p><label>Years: <input name="years" value="20"></label></p>
+    <button type="submit">Estimate</button>
+  </form>
+  {% if result %}
+    <p>Projected Retirement Corpus: {{ result.fv }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Credit Card Interest Calculator</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Outstanding Balance: <input name="balance" required></label></p>
+    <p><label>Annual Rate (%): <input name="annual_rate" required></label></p>
+    <p><label>Days: <input name="days" value="30"></label></p>
+    <button type="submit">Calculate</button>
+  </form>
+  {% if result %}
+    <p>Interest: {{ result.interest }}</p>
+  {% endif %}
+{% endblock %}
