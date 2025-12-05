@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
-  <h2>Dashboard</h2>
+  <!-- ...existing code... -->
+<h2>Dashboard</h2>
   <div class="card">
     <strong>Welcome, {{ request.user.username }}</strong>
     <p>Balance: {{ account.balance }}</p>
@@ -10,7 +11,7 @@
       <a href="{% url 'calculators' %}">Personal Finance Tools</a>
     </p>
   </div>
-
+ 
   <h3>Recent Transactions</h3>
   {% if transactions %}
     <ul>
@@ -21,4 +22,70 @@
   {% else %}
     <p>No transactions yet.</p>
   {% endif %}
+  <h3>Balance over Time</h3>
+  <div id="chartWrapper" style="width:100%;max-width:900px;height:320px;margin-bottom:1rem;">
+    <canvas id="txChart" aria-label="Transaction balance chart"></canvas>
+  </div>
+  <div id="chartMessage" style="color:#666;margin-top:.5rem;"></div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    (function(){
+      const url = "{% url 'transactions_chart_data' %}";
+      const msgEl = document.getElementById('chartMessage');
+
+      fetch(url)
+        .then(r => {
+          if (!r.ok) throw new Error('Network response was not ok');
+          return r.json();
+        })
+        .then(payload => {
+          // Basic validation
+          if (!payload || !Array.isArray(payload.labels) || payload.labels.length === 0) {
+            msgEl.textContent = 'No transaction data to display.';
+            return;
+          }
+
+          // Destroy previous chart instance if present
+          if (window.__txChartInstance) {
+            window.__txChartInstance.destroy();
+            window.__txChartInstance = null;
+          }
+
+          const ctx = document.getElementById('txChart').getContext('2d');
+
+          // Ensure canvas fills the wrapper's fixed height
+          document.getElementById('txChart').style.height = '100%';
+
+          window.__txChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: payload.labels,
+              datasets: [{
+                label: 'Cumulative Balance',
+                data: payload.data,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                backgroundColor: 'rgba(75, 192, 192, 0.15)',
+                fill: true,
+                tension: 0.2,
+                pointRadius: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: { display: true, title: { display: true, text: 'Date' } },
+                y: { display: true, title: { display: true, text: 'Balance' } }
+              }
+            }
+          });
+        })
+        .catch(err => {
+          console.error('Chart load error:', err);
+          msgEl.textContent = 'Unable to load chart data. See console for details.';
+        });
+    })();
+  </script>
 {% endblock %}

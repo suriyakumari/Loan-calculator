@@ -5,6 +5,8 @@ from django.contrib import messages
 from .forms import RegistrationForm, DepositForm, WithdrawForm
 from .models import Account, Transaction
 import pandas as pd
+from django.http import JsonResponse
+from .models import Transaction
 
 
 def register(request):
@@ -261,3 +263,28 @@ def net_worth_calculator(request):
         except Exception as e:
             messages.error(request, f'Error calculating net worth: {e}')
     return render(request, 'networth.html', {'result': result})
+
+
+@login_required
+def transactions_chart_data(request):
+    # fetch user's transactions
+    qs = Transaction.objects.filter(account__user=request.user).order_by('timestamp')\
+         .values('timestamp', 'amount', 'type')
+    if not qs:
+        return JsonResponse({'labels': [], 'data': []})
+
+    df = pd.DataFrame(list(qs))
+    df['timestamp'] = pd.to_datetime(df['timestamp']).dt.date
+
+    # adjust sign based on type: update mapper if your model uses different values
+    def signed_amount(row):
+        t = str(row['type']).lower()
+        return row['amount'] if 'deposit' in t or 'credit' in t else -row['amount']
+
+    df['signed'] = df.apply(signed_amount, axis=1)
+
+    # cumulative balance over time
+    agg = df.groupby('timestamp')['signed'].sum().cumsum().reset_index()
+    labels = agg['timestamp'].astype(str).tolist()
+    data = agg['signed'].tolist()
+    return JsonResponse({'labels': labels, 'data': data})
